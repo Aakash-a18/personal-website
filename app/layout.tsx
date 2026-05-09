@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,8 +16,12 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Aakash Agrawal",
-  description: "Personal site of Aakash Agrawal.",
+  title: {
+    default: "Aakash Agrawal",
+    template: "%s — Aakash Agrawal",
+  },
+  description:
+    "Personal publication of Aakash Agrawal — essays, tools, and notes.",
 };
 
 export default function RootLayout({
@@ -28,8 +34,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground font-sans">
-        {children}
+      <body className="min-h-screen bg-background text-foreground font-sans flex flex-col">
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
