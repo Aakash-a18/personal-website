@@ -3,11 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { essayComponents } from "@/components/mdx-components";
-import {
-  formatEssayDate,
-  getAllEssays,
-  getEssayBySlug,
-} from "@/lib/content";
+import { formatDate, getAllEssays, getEssayBySlug } from "@/lib/content";
 
 interface EssayPageProps {
   params: Promise<{ slug: string }>;
@@ -50,7 +46,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
             dateTime={meta.date}
             className="block text-xs uppercase tracking-[0.25em] text-foreground/55 mt-10 mb-5"
           >
-            {formatEssayDate(meta.date)}
+            {formatDate(meta.date)}
           </time>
           <h1 className="font-serif text-5xl sm:text-6xl leading-[1.0] tracking-tight">
             {meta.title}

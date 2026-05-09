@@ -16,6 +16,10 @@ export interface NoteMeta {
   date: string;
 }
 
+export interface Note extends NoteMeta {
+  body: string;
+}
+
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
 function readContentDir(type: "essays" | "notes"): string[] {
@@ -73,7 +77,27 @@ export function getEssayBySlug(
   };
 }
 
-export function formatEssayDate(iso: string): string {
+export function getAllNotes(): Note[] {
+  const files = readContentDir("notes");
+
+  return files
+    .map((file) => {
+      const source = fs.readFileSync(
+        path.join(CONTENT_DIR, "notes", file),
+        "utf-8",
+      );
+      const { data, content } = matter(source);
+      return {
+        slug: file.replace(/\.mdx$/, ""),
+        title: String(data.title ?? "Untitled"),
+        date: normalizeDate(data.date),
+        body: content,
+      } satisfies Note;
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function formatDate(iso: string): string {
   if (!iso) return "";
   const [year, month, day] = iso.split("-").map(Number);
   if (!year || !month || !day) return iso;

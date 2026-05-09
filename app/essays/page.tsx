@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeader } from "@/components/section-header";
-import { formatEssayDate, getAllEssays } from "@/lib/content";
+import { formatDate, getAllEssays } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Essays",
@@ -37,7 +37,7 @@ export default function EssaysIndexPage() {
                   dateTime={essay.date}
                   className="block text-[0.7rem] uppercase tracking-[0.25em] text-foreground/50 mb-3"
                 >
-                  {formatEssayDate(essay.date)}
+                  {formatDate(essay.date)}
                 </time>
                 <h2 className="font-serif text-3xl sm:text-4xl leading-tight tracking-tight transition-colors duration-300 group-hover:text-brand group-hover:italic">
                   {essay.title}
