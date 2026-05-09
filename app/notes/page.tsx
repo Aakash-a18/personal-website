@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { SectionHeader } from "@/components/section-header";
-import { essayComponents } from "@/components/mdx-components";
+import { noteComponents } from "@/components/note-components";
 import { formatDate, getAllNotes } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -56,7 +56,7 @@ export default function NotesIndexPage() {
                   </div>
                 </header>
                 <div>
-                  <MDXRemote source={note.body} components={essayComponents} />
+                  <MDXRemote source={note.body} components={noteComponents} />
                 </div>
               </article>
               {i < notes.length - 1 ? (
