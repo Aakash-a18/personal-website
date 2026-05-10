@@ -1,7 +1,7 @@
 export const siteData = {
   name: "Aakash Agrawal",
   wordmark: "A. Agrawal",
-  tagline: "[ your one-liner here — replace in lib/site-data.ts ]",
+  tagline: "Learn to build",
   intro:
     "A personal publication. Three sections — essays for arguments, tools for working ideas, and notes for everything in between.",
   bio: "Builder, reader, and student of law. Running The House of Agrawal — a design and manufacturing studio — while preparing for the LSAT and writing along the way.",
