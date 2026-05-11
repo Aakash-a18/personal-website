@@ -3,7 +3,7 @@ export const siteData = {
   wordmark: "A. Agrawal",
   tagline: "Learn to build",
   intro:
-    "A personal publication. Three sections — essays for arguments, tools for working ideas, and notes for everything in between.",
+    "A personal publication. Three sections — essays for arguments, projects for things I'm building, and notes for everything in between.",
   bio: "Builder, reader, and student of law. Running The House of Agrawal — a design and manufacturing studio — while preparing for the LSAT and writing along the way.",
   currently: [
     "Building The House of Agrawal, a design and manufacturing studio.",
@@ -11,6 +11,10 @@ export const siteData = {
     "Reading books, writing ideas.",
   ],
   links: [
+    {
+      label: "Resume",
+      href: "/resume",
+    },
     {
       label: "GitHub",
       href: "https://github.com/Aakash-a18",
@@ -32,10 +36,10 @@ export const siteData = {
       description: "Long-form arguments, written occasionally.",
     },
     {
-      slug: "tools",
+      slug: "projects",
       numeral: "II",
-      title: "Tools",
-      description: "Interactive artifacts. Frameworks made usable.",
+      title: "Projects",
+      description: "Things I'm building. Public work on GitHub.",
     },
     {
       slug: "notes",

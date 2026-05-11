@@ -6,8 +6,9 @@ import { siteData } from "@/lib/site-data";
 
 const navItems = [
   { href: "/essays", label: "Essays" },
-  { href: "/tools", label: "Tools" },
+  { href: "/projects", label: "Projects" },
   { href: "/notes", label: "Notes" },
+  { href: "/resume", label: "Resume" },
   { href: "/about", label: "About" },
 ];
 
@@ -27,7 +28,7 @@ export function SiteHeader() {
         >
           {siteData.wordmark}
         </Link>
-        <nav className="flex items-center gap-5 sm:gap-7 text-sm">
+        <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 sm:gap-x-6 text-sm">
           {navItems.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + "/");
